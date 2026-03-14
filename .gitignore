@@ -1,0 +1,27 @@
+# Python stuff
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+ENV/
+
+# Secret credentials
+.env
+
+# Database & Sensitive info
+# If you eventually a DB password to a config file, add it here:
+config.py
+instance/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Testing and Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Project-specific output
+# don't upload the generated map every time
+loan_risk_map.html
