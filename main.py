@@ -28,7 +28,8 @@ def boot_system():
             # test the connection silently here
             from database.connection import get_connection
             conn = get_connection()
-            if conn: conn.close()
+            if conn: 
+                conn.close()
         time.sleep(0.5)
     print("\n✅ Boot Complete. Launching GUI...\n")
 

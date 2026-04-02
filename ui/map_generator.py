@@ -2,7 +2,6 @@ import folium
 import pgeocode
 import pandas as pd
 import random
-from models.predictor import calculate_loan_risks
 
 # Use coordinates from our test UK outcodes
 nomi = pgeocode.Nominatim('gb')

@@ -12,7 +12,8 @@ def seed_database(num_records=500):
     """Fill the MySQL table with synthetic UK borrower data."""
 
     conn = get_connection()
-    if not conn: return
+    if not conn: 
+        return
     cursor = conn.cursor()
 
     # This uses the outcodes from the imported list.
@@ -89,7 +90,8 @@ def add_single_borrower(name, amount, outcode, credit_score, years_employed, dti
     """Inserts a specific borrower entered from the UI into MySQL"""
 
     conn = get_connection()
-    if not conn: return False
+    if not conn: 
+        return False
 
     try:
         cursor = conn.cursor()
@@ -132,7 +134,8 @@ def delete_loan_from_db(loan_id):
     try:
         # Use your existing connection logic here
         conn = get_connection()
-        if not conn: return False
+        if not conn: 
+            return False
         
         cursor = conn.cursor()
         
@@ -152,7 +155,8 @@ def update_loan_risk_scores(results_df):
     """Saves the risk scores and returns them back to MySQL database."""
 
     conn = get_connection()
-    if not conn: return
+    if not conn: 
+        return
 
     try:
         cursor = conn.cursor()

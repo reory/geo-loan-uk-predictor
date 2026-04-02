@@ -1,5 +1,4 @@
 import pytest
-import pandas as pd
 from models.predictor import calculate_loan_risks
 
 def test_risk_grade_calculations(sample_loan_data, mocker):
