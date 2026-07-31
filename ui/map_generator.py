@@ -1,7 +1,8 @@
-import folium
-import pgeocode
-import pandas as pd
 import random
+
+import folium
+import pandas as pd
+import pgeocode
 
 # Use coordinates from our test UK outcodes
 nomi = pgeocode.Nominatim('gb')

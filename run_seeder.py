@@ -1,3 +1,5 @@
+import sqlite3
+
 from database.queries import seed_database
 
 # 1. Make sure the function is working.
@@ -7,7 +9,7 @@ try:
     # 2. Call the function in queries.py
     seed_database(num_records=500)
     print("🚀 Success! Your database is now populated.")
-except Exception as e:
+except  (sqlite3.Error, OSError, ValueError)as e:
     print(f"❌ Something went wrong: {e}")
 
 #notes----------------------------------------------

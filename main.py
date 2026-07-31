@@ -1,34 +1,43 @@
-import flet as ft
 import os
-import warnings
+import sqlite3
 import subprocess
 import time
-from models.predictor import calculate_loan_risks
-from ui.map_generator import generate_uk_map
-from ui.app_layout import get_app_layout, build_table_rows
-from database.queries import (
-    add_single_borrower, 
-    delete_loan_from_db,
-    update_loan_risk_scores
-)
+import warnings
+
+import flet as ft
 from tqdm import tqdm
+
+from database.queries import (
+    add_single_borrower,
+    delete_loan_from_db,
+    update_loan_risk_scores,
+)
+from models.predictor import calculate_loan_risks
+from ui.app_layout import build_table_rows, get_app_layout
+from ui.map_generator import generate_uk_map
 
 # Silence terminal noise
 warnings.filterwarnings("ignore")
 
+
 def boot_system():
     """Terminal-only boot sequence before the UI starts."""
 
-    steps = ["Configuring UI", "Connecting to MySQL", 
-             "Checking Map Data", "Finalizing Layout"]
-    
+    steps = [
+        "Configuring UI",
+        "Connecting to MySQL",
+        "Checking Map Data",
+        "Finalizing Layout",
+    ]
+
     print("\n🚀 Initializing Geo-Loan Engine...")
     for step in tqdm(steps, desc="System Booting", colour="green"):
         if "MySQL" in step:
             # test the connection silently here
             from database.connection import get_connection
+
             conn = get_connection()
-            if conn: 
+            if conn:
                 conn.close()
         time.sleep(0.5)
     print("\n✅ Boot Complete. Launching GUI...\n")
@@ -54,6 +63,11 @@ def main(page: ft.Page):
         """The 'Safety Catch' popup to prevent accidental deletion."""
 
         def confirm_delete(e):
+            """
+            Handle a delete-confirmation event and trigger the
+            appropriate action.
+            """
+
             if delete_loan_from_db(loan_id):
                 # Refresh table with the popup trigger attached to new rows
                 data_table.rows = build_table_rows(open_delete_dialog)
@@ -102,7 +116,7 @@ def main(page: ft.Page):
 
     def launch_analysis(e):
         """
-        Initializes the data pipeline from MySQL 
+        Initializes the data pipeline from MySQL
         backend to the interactive map.
         """
 
@@ -121,18 +135,18 @@ def main(page: ft.Page):
             # Tell the UI to go get fresh data from MySQL
             data_table.rows = build_table_rows(open_delete_dialog)
             page.update()
-            
+
             # Open the file
             map_path = os.path.abspath("loan_risk_map.html")
-            if os.name == 'nt':  # Windows
+            if os.name == "nt":  # Windows
                 os.startfile(map_path)
             else:  # macOS/Linux
-                subprocess.run(['open', map_path])
+                subprocess.run(["open", map_path], check=False)
 
             status_text.value = "✅ Success: Map Generated and Scores Saved!"
             status_text.color = ft.Colors.GREEN_ACCENT
-        except Exception as ex:
-            status_text.value = f"🛑 Error: {str(ex)}"
+        except (OSError, ValueError, RuntimeError) as ex:
+            status_text.value = f"🛑 Error: {ex!s}"
             status_text.color = ft.Colors.RED_ACCENT
         page.update()
 
@@ -148,17 +162,17 @@ def main(page: ft.Page):
 
         def save_data(ev):
             """
-            Validates new input and 
+            Validates new input and
             saves new borrower data to MySQL backend.
             """
             try:
                 success = add_single_borrower(
                     name=name_box.value,
-                    amount=float(amount_box.value), #type:ignore
+                    amount=float(amount_box.value),  # type:ignore
                     outcode=outcode_box.value,
-                    credit_score=int(credit_box.value), #type:ignore
-                    years_employed=int(years_box.value), #type:ignore
-                    dti=float(dti_box.value), #type:ignore
+                    credit_score=int(credit_box.value),  # type:ignore
+                    years_employed=int(years_box.value),  # type:ignore
+                    dti=float(dti_box.value),  # type:ignore
                 )
                 if success:
                     modal.open = False
@@ -166,28 +180,30 @@ def main(page: ft.Page):
                     status_text.value = f"👤 Added: {name_box.value}"
                     status_text.color = ft.Colors.BLUE_700
                     page.update()
-            except Exception:
+            except (ValueError, TypeError, sqlite3.Error):
                 status_text.value = "⚠️ Error: Check input format"
                 status_text.color = ft.Colors.RED_700
                 page.update()
 
         modal = ft.AlertDialog(
             title=ft.Text("New Loan Application"),
-            content=ft.Column([
-                name_box, amount_box, outcode_box,
-                credit_box, dti_box, years_box
-            ], tight=True, width=400),
+            content=ft.Column(
+                [name_box, amount_box, outcode_box, credit_box, dti_box, years_box],
+                tight=True,
+                width=400,
+            ),
             actions=[
-                ft.TextButton("Cancel", on_click=lambda _: setattr(
-                    modal, 'open', False) or page.update()
+                ft.TextButton(
+                    "Cancel",
+                    on_click=lambda _: setattr(modal, "open", False) or page.update(),
                 ),
                 ft.ElevatedButton(
                     "Save to Database",
                     on_click=save_data,
                     bgcolor=ft.Colors.BLACK,
-                    color=ft.Colors.WHITE
-                )
-            ]
+                    color=ft.Colors.WHITE,
+                ),
+            ],
         )
         page.overlay.append(modal)
         modal.open = True
@@ -202,5 +218,5 @@ def main(page: ft.Page):
 
 
 if __name__ == "__main__":
-    boot_system() # This runs the tqdm progress bar first
+    boot_system()  # This runs the tqdm progress bar first
     ft.app(target=main)

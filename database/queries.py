@@ -1,9 +1,12 @@
+import random
+import sqlite3
+
+import mysql.connector
+import pandas as pd
+from faker import Faker
+
 from database.connection import get_connection
 from database.uk_regions_data import UK_CITY_OUTCODES
-from faker import Faker
-import random
-import pandas as pd
-import mysql.connector
 
 # Initialize Faker for UK-specific 
 fake = Faker('en_GB')
@@ -122,7 +125,7 @@ def add_single_borrower(name, amount, outcode, credit_score, years_employed, dti
         conn.commit()
         return True
     
-    except Exception as e:
+    except sqlite3.Error as e:
         print(f"Database Error: {e}")
         return False
     finally:
@@ -174,7 +177,7 @@ def update_loan_risk_scores(results_df):
             ))
         conn.commit()
         print(f"Successfully Updated ✅ {len(results_df)} risk scores in db.")
-    except Exception as e:
+    except sqlite3.Error as e:
         print(f"🔴 Error saving scores: {e}")
     finally:
         conn.close()

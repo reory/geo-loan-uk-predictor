@@ -1,5 +1,7 @@
 import flet as ft
+
 from database.queries import get_loans_dataframe
+
 
 def get_app_layout(launch_map_fn, add_borrower_fn, status_text, delete_fn):
     """Bridges the Backend logic with Flet UI components."""

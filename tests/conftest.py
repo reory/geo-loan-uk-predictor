@@ -1,5 +1,6 @@
-import pytest
 import pandas as pd
+import pytest
+
 
 @pytest.fixture
 def sample_loan_data():

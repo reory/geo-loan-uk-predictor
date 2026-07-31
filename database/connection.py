@@ -1,7 +1,8 @@
-import mysql.connector
 import os
-from mysql.connector import Error
+
+import mysql.connector
 from dotenv import load_dotenv
+from mysql.connector import Error
 
 load_dotenv()
 

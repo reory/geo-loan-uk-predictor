@@ -19,6 +19,7 @@ Thumbs.db
 
 # Testing and Coverage
 .pytest_cache/
+.ruff.cache/
 .coverage
 htmlcov/
 
