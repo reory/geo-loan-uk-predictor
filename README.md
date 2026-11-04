@@ -11,11 +11,53 @@
 ![Pandas](https://img.shields.io/badge/Pandas-Data_Analysis-150458?style=flat-square&logo=pandas)
 ![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=flat-square&logo=mysql&logoColor=white)
 
-A high-performance Python dashboard for visualizing and analyzing loan risk across the United Kingdom. This application uses SciPy for statistical risk modeling, Flet for a modern UI, and MySQL for persistent data storage.
+A high-performance Python dashboard for visualising and analysing loan risk across the United Kingdom. This application uses SciPy for statistical risk modeling, Flet for a modern UI, and MySQL for persistent data storage.
 
 ---
 
-# 🚀 Key Features
+## 📑 Table of Contents
+
+- [Why This Project Exists](#-why-this-project-exists)
+- [Problems & Solutions](#️-problems--solutions)
+- [Key Features](#-key-features)
+- [Screenshots](#-screenshots)
+- [Project Structure](#-project-structure)
+- [Installation & Setup](#️-installation--setup)
+- [Database Configuration](#database-configuration)
+- [Environment Secrets](#-environment-secrets)
+- [Populate Sample Data](#-populating-data)
+- [How To Run The Application](#-how-to-run-the-application)
+- [Tech Stack](#️-tech-stack)
+- [Technical Challenges & Solutions](#-technical-challenges--solutions)
+- [Testing](#-testing)
+- [Roadmap Features](#️-roadmap-features)
+
+
+---
+
+## 🧠 Why This Project Exists
+
+This project demonstrates how borrower risk data can be analysed, scored, and visualised geographically across the UK. It combines database management, statistical modelling, interactive mapping, and modern Python UI development into a single application.
+
+---
+
+## 🕵🏼‍♀️ Problems & Solutions
+
+- **Problem:** Large borrower datasets are difficult to analyse quickly.  
+  **Solution:** Interactive dashboards provide a clear visual overview.
+
+- **Problem:** Regional lending risks can be hard to identify.  
+  **Solution:** Geospatial mapping highlights risk concentrations across the UK.
+
+- **Problem:** Manual risk assessments can be inconsistent.  
+  **Solution:** Statistical scoring provides a standardised approach.
+
+- **Problem:** Borrower information can be scattered across systems.  
+  **Solution:** Centralised storage enables faster reporting and analysis.
+
+---
+
+## 🚀 Key Features
 
 Nationwide Risk Mapping: Interactive Heatmaps generated with Folium.
 
@@ -44,14 +86,22 @@ squish that number into a simple 0 to 1 scale (0% to 100% risk).
 
 ---
 
-<details>
-  <summary>📸Screenshots </summary>
+## 📸 Screenshots
 
-![Screenshot of the dashboard interface](screenshots/dashboard1.png)
-![Screenshot of adding a new loanee](screenshots/dashboard2.png)
-![screenshot of adding a new loanee](screenshots/dashboard3.png)
-![screenshot of new applications entered](screenshots/dashboard4.png)
-![screenshot of the database](screenshots/MySQL_db.png)
+- Screenshot of the dashboard interface
+![](screenshots/dashboard1.png)
+
+- Screenshot of adding a new borrower
+![](screenshots/dashboard2.png)
+
+- screenshot of adding a new borrower
+![](screenshots/dashboard3.png)
+
+- screenshot of new applications entered
+![](screenshots/dashboard4.png)
+
+- screenshot of the database details
+![](screenshots/MySQL_db.png)
 
 </details>
 
@@ -66,66 +116,9 @@ squish that number into a simple 0 to 1 scale (0% to 100% risk).
 
 ---
 
-# 🛠️ Installation & Setup
+## 📂 Project Structure
 
-## Prerequisites
-Python 3.10+
-
-MySQL Server (Running locally or hosted)
-
-Virtual Environment (Recommended)
-
-## Database Configuration
-Run the following SQL command in your MySQL terminal to prepare the table:
-```
-CREATE TABLE loans (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    borrower_name VARCHAR(100),
-    amount DECIMAL(15,2),           
-    outcode VARCHAR(10),
-    is_defaulted TINYINT(1),        
-    credit_score INT,
-    years_employed INT,
-    debt_to_income DECIMAL(5,2),   
-    risk_score DECIMAL(5,3) DEFAULT NULL,
-    risk_grade VARCHAR(20) DEFAULT NULL
-);
-```
-
-## Environment Secrets
-Create a file named .env in the root directory and add your credentials:
-
-```
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=your_password_here
-DB_NAME=geoloan_db
-```
-
-## Install Dependencies
-```Bash
-pip install -r requirements.txt
-```
-
----
-
-## Populating Data
-
-Once your database table is created and your .env is configured, you must 
-populate the system with synthetic UK borrower data
-Note: To reset your data at any time, run TRUNCATE TABLE loans; in your 
-MySQL terminal before running the seeder again.
-
-```Bash
-python run_seeder.py
-```
-"After running the seeder, 
-your console will confirm 'Successfully inserted 500 records'."
-
----
-
-# 📂 Project Structure
-```
+```plaintext
 ├── main.py                # App entry point & UI Logic
 ├── run_seeder.py          # IMPORTANT: Database Populater  
 ├── .env                   # Private credentials (ignored by Git)
@@ -143,7 +136,89 @@ your console will confirm 'Successfully inserted 500 records'."
 
 ---
 
-## 🚦 How to Run
+## 🛠️ Installation & Setup
+
+### Prerequisites
+
+Python 3.10+
+MySQL Server (Running locally or hosted)
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/reory/geo-loan-uk-predictor.git
+cd geo-loan-uk-predictor
+```
+
+### Virtual Environment (Recommended)
+
+```bash
+# Windows (PowerShell)
+python -m venv venv
+venv\Scripts\Activate.ps1
+```
+
+```bash
+# Linux / macOS
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### Install Dependencies
+
+```Bash
+pip install -r requirements.txt
+```
+
+---
+
+## 🗄️ Database Configuration
+
+Run the following SQL command in your MySQL terminal to prepare the table:
+
+```sql
+CREATE TABLE loans (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    borrower_name VARCHAR(100),
+    amount DECIMAL(15,2),           
+    outcode VARCHAR(10),
+    is_defaulted TINYINT(1),        
+    credit_score INT,
+    years_employed INT,
+    debt_to_income DECIMAL(5,2),   
+    risk_score DECIMAL(5,3) DEFAULT NULL,
+    risk_grade VARCHAR(20) DEFAULT NULL
+);
+```
+
+### 🔐 Environment Secrets
+
+Create a file named .env in the root directory and add your credentials:
+
+```sql
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password_here
+DB_NAME=geoloan_db
+```
+
+### 📊 Populating Data
+
+Once your database table is created and your .env is configured, you must 
+populate the system with synthetic UK borrower data.
+
+**Note:** To reset your data at any time, run TRUNCATE TABLE loans; in your 
+MySQL terminal before running the seeder again.
+
+```Bash
+python run_seeder.py
+```
+"After running the seeder, 
+your console will confirm 'Successfully inserted 500 records'."
+
+---
+
+## 🚦 How To Run The Application
 
 Ensure your MySQL server is active.
 Run the boot sequence:
@@ -153,19 +228,9 @@ python main.py
 ```
 Click "Launch Analysis" to process the data and open the interactive map.
 
-## 🧪 To run the full test suite
-```Bash
-python -m pytest
-```
-## 📄 To view the coverage report
-```Bash
-python -m pytest --cov=models --cov=database --cov-report=html
-```
-
 ---
 
-<details>
-  <summary>🛠️ The Core Tech Stack</summary>
+## 🛠️ Tech Stack
 
 - **Faker:** * Purpose: A library for generating synthetic data (fake names, addresses, emails).
 
@@ -191,44 +256,51 @@ Usage: It acts as a bridge. It pulls data from MySQL, cleans it up, and passes i
 
 Usage: Your Persistent Storage. It ensures that if you close the app, your 600 borrowers aren't deleted—they are saved safely in a local database.
 
-</details>
-
 ---
 
-<details>
-  <summary>🧠 Technical Challenges & Solutions</summary>
+## 🧠 Technical Challenges & Solutions 
 
-* Geospatial Data Integrity: * Challenge: Standardizing messy UK Postcode data for mapping.
+* Geospatial Data Integrity: * Challenge: Standardising messy UK Postcode data for mapping.
 
 * Solution: Implemented a Regular Expression (Regex) validation layer to extract 
 "Outcodes," ensuring 100% compatibility with the Folium map engine.
 
 * Statistical Modeling: * Challenge: Creating a dynamic risk rating from static borrower data.
 
-* Solution: Leveraged SciPy's Z-Score functions to normalize multi-variable inputs (DTI, Credit Score), creating a weighted risk algorithm.
+* Solution: Leveraged SciPy's Z-Score functions to normalise multi-variable inputs (DTI, Credit Score), creating a weighted risk algorithm.
 
 * Security & Scalability: * Challenge: Protecting sensitive database credentials in a public repository.
 
 * Solution: Architected a Decoupled Configuration using .env files and python-dotenv, keeping secrets out of Version Control (Git).
 
-* Full-Stack Syncing: * Challenge: Handling high-volume database inserts without UI lag.
+* Database Performance: * Challenge: Handling high-volume database inserts without UI lag.
 
 * Solution: Built a modular CRUD backend in MySQL and integrated it with an asynchronous Flet frontend for a smooth user experience.
 
-</details>
+---
+
+## 🧪 Testing
+
+```Bash
+python -m pytest
+```
+
+### 📄 To view the coverage report
+
+```Bash
+python -m pytest --cov=models --cov=database --cov-report=html
+```
 
 ---
 
-<details>
-  <summary>🛣️ Roadmap Features</summary>
+## 🛣️ Roadmap Features
 
- - [ ] User Authentication: Implement a secure Login/Sign-up system with hashed passwords using bcrypt to protect lender data.
-
- - [ ] Advanced Filtering: Build a sidebar in Flet to filter the map in real-time by Loan Amount, Risk Grade, or specific UK Outcode regions.
-
- - [ ] Predictive Machine Learning: Move beyond static Z-scores to a trained Scikit-Learn model that predicts loan default probability based on historical UK financial trends.
-
-</details>
+- [ ] Advanced filtering for borrower records by risk grade, loan amount, and UK region.
+- [ ] Interactive map controls with clustering, heatmaps, and risk-layer toggles.
+- [ ] Export borrower and risk analysis data to CSV for external reporting.
+- [ ] Historical risk snapshots to compare portfolio changes over time.
+- [ ] Borrower search functionality for quickly locating individual records.
+- [ ] Rewrite parts of the statistical risk engine in Rust to explore performance improvements and Python/Rust interoperability.
 
 ---
 

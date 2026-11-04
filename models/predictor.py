@@ -20,7 +20,7 @@ squish that number into a simple 0 to 1 scale (0% to 100% risk).
 
 
 def calculate_loan_risks():
-    """Advanced risk analysis using SciPy for stats normalization"""
+    """Advanced risk analysis using SciPy for stats normalisation."""
 
     df = get_loans_dataframe()
 

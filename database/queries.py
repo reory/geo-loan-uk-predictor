@@ -11,6 +11,7 @@ from database.uk_regions_data import UK_CITY_OUTCODES
 # Initialize Faker for UK-specific 
 fake = Faker('en_GB')
 
+
 def seed_database(num_records=500):
     """Fill the MySQL table with synthetic UK borrower data."""
 
@@ -70,6 +71,7 @@ def seed_database(num_records=500):
     conn.close()
     print(f"Success! {num_records} UK borrowers added to MySQL.")
 
+
 def get_loans_dataframe():
     """Pulls all infom from MySQL into a pandas dataframe for the UI/Map"""
 
@@ -88,6 +90,7 @@ def get_loans_dataframe():
     finally:
            # Ensures app is closed even if the data earlier on fails.
            conn.close()
+
 
 def add_single_borrower(name, amount, outcode, credit_score, years_employed, dti):
     """Inserts a specific borrower entered from the UI into MySQL"""
@@ -131,6 +134,7 @@ def add_single_borrower(name, amount, outcode, credit_score, years_employed, dti
     finally:
         conn.close()
 
+
 def delete_loan_from_db(loan_id):
     """Removes a specific record from MySQL based on its primary key."""
     
@@ -153,7 +157,8 @@ def delete_loan_from_db(loan_id):
     except mysql.connector.Error as err:
         print(f"MySQL Error: {err}")
         return False
-    
+
+
 def update_loan_risk_scores(results_df):
     """Saves the risk scores and returns them back to MySQL database."""
 

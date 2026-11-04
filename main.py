@@ -165,6 +165,7 @@ def main(page: ft.Page):
             Validates new input and
             saves new borrower data to MySQL backend.
             """
+
             try:
                 success = add_single_borrower(
                     name=name_box.value,
