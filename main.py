@@ -5,14 +5,13 @@ import time
 import warnings
 
 import flet as ft
-from tqdm import tqdm
-
 from database.queries import (
     add_single_borrower,
     delete_loan_from_db,
     update_loan_risk_scores,
 )
 from models.predictor import calculate_loan_risks
+from tqdm import tqdm
 from ui.app_layout import build_table_rows, get_app_layout
 from ui.map_generator import generate_uk_map
 

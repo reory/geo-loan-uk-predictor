@@ -1,37 +1,190 @@
 # 🤝 Contributing to Geo-Loan UK Predictor
 
-First off, thank you for considering contributing! It’s people like you who make the open-source community such an amazing place to learn and create.
+Thank you for your interest in contributing.
+
+Geo-Loan UK Predictor is a geospatial loan-risk analytics platform built with Python, Flet, Folium, SciPy, Pandas, and MySQL. Contributions that improve usability, reliability, statistical modelling, geospatial analysis, testing, and documentation are always welcome.
 
 ---
 
-# 🚀 How Can I Contribute?
+## ⚒️ Getting Started
 
-- Reporting Bugs: Open an Issue and describe the steps to reproduce the bug.
+### Clone the Repository
 
-- Feature Requests: Have an idea? Open an Issue and tag it as a feature-request.
+```bash
+git clone https://github.com/reory/geo-loan-uk-predictor.git
+cd geo-loan-uk-predictor
+```
 
-- Pull Requests: * Fork the repository.
+### Create a Virtual Environment
 
-- Create a feature branch (git checkout -b feature/AmazingFeature).
+#### Windows
 
-- Commit your changes (git commit -m 'Add some AmazingFeature').
+```bash
+python -m venv venv
+venv\Scripts\Activate.ps1
+```
 
-- Push to the branch (git push origin feature/AmazingFeature).
+#### Linux / macOS
 
-- Open a Pull Request.
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
 
 ---
 
-# 📜 Guidelines
+## 🗄️ Database Setup
 
-- Follow the existing code style (PEP 8 for Python).
+This project requires a MySQL database.
 
-- Ensure your .env file is never committed.
+### Create the Loans Table
 
-- Update the requirements.txt if you add new libraries.
+Run the schema provided in the README to create the required table.
+
+### Configure Environment Variables
+
+Create a `.env` file in the project root:
+
+```text
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=geoloan_db
+```
+
+### Seed Test Data
+
+Generate synthetic borrower records:
+
+```bash
+python run_seeder.py
+```
+
+This populates the database with realistic UK borrower data for testing and analysis.
 
 ---
 
-# Thanks
+## 🚀 Running the Application
 
-- Thank you for taking the time out to look at my project. 😁
+Start the application:
+
+```bash
+python main.py
+```
+
+Then launch the analysis workflow from the dashboard interface.
+
+---
+
+## 🧩 Contribution Guidelines
+
+Please keep contributions:
+
+- Small and focused
+- Well documented
+- Consistent with the existing architecture
+- Backed by tests where practical
+- Aligned with the project's analytics goals
+
+### ✅ Good Contributions
+
+- Bug fixes
+- New tests
+- Documentation improvements
+- Risk modelling improvements
+- Geospatial visualisation enhancements
+- UI improvements
+- Roadmap features
+
+### ❌ Please Avoid
+
+- Large unrelated changes in a single pull request
+- Unnecessary dependencies
+- Breaking existing functionality
+- Major architectural refactors without discussion
+
+---
+
+## 👨🏽‍💻 Development Notes
+
+### Risk Engine
+
+Changes affecting:
+
+- Risk scores
+- Z-score calculations
+- DTI calculations
+- Risk grading
+
+should be tested carefully to ensure analytical consistency.
+
+### Mapping
+
+When modifying the Folium mapping layer:
+
+- Verify postcode handling
+- Verify coordinate accuracy
+- Confirm markers render correctly
+- Ensure map generation remains responsive
+
+### Database Layer
+
+Changes affecting CRUD operations should preserve compatibility with the existing database schema.
+
+---
+
+## 🧪 Testing
+
+Before submitting a pull request, please ensure:
+
+```bash
+python -m pytest
+```
+
+runs successfully.
+
+### Coverage
+
+```bash
+python -m pytest --cov=models --cov=database --cov-report=html
+```
+
+Contributors are encouraged to add tests for:
+
+- Risk calculations
+- Database operations
+- Seeder logic
+- Mapping utilities
+- New roadmap features
+
+---
+
+## 📸 UI Changes
+
+If your contribution modifies dashboards, maps, forms, or visualisations, please include screenshots in your pull request.
+
+---
+
+## 🛣️ Roadmap Areas
+
+Contributions are especially welcome in:
+
+- Advanced Borrower Filtering
+- Interactive Map Controls
+- Heatmaps and Marker Clustering
+- CSV Export Functionality
+- Historical Risk Snapshots
+- Borrower Search Features
+- Rust-Based Risk Engine Optimisations
+
+---
+
+## 📜 License
+
+By contributing, you agree that your contributions will be licensed under the MIT License.

@@ -1,5 +1,4 @@
 import flet as ft
-
 from database.queries import get_loans_dataframe
 
 

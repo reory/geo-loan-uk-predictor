@@ -1,8 +1,7 @@
 import numpy as np
 import pandas as pd
-from scipy import stats
-
 from database.queries import get_loans_dataframe
+from scipy import stats
 
 # SciPy reads numeric input only.
 
