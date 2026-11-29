@@ -1,0 +1,47 @@
+[project]
+name = "geo-loan-uk-predictor"
+version = "0.1.0"
+description = "A high-performance Python dashboard for visualising and analysing loan risk across the United Kingdom"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "faker==40.36.0",
+    "flet==0.86.4",
+    "folium==0.20.0",
+    "mysql==0.0.3",
+    "mysql-connector-python==26.7.0",
+    "mysqlclient==2.2.8",
+    "numpy==2.5.1",
+    "pandas==3.0.5",
+    "pgeocode>=0.5.0",
+    "python-dotenv==1.2.2",
+    "scipy==1.18.0",
+    "tqdm>=4.70.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+    "pytest-cov",
+    "pytest-mock==3.15.1",
+    "ruff==0.16.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-ra --cov=ui --cov=models --cov=database --cov-report=term-missing"
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+]
+
+

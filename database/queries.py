@@ -8,7 +8,7 @@ from faker import Faker
 from database.connection import get_connection
 from database.uk_regions_data import UK_CITY_OUTCODES
 
-# Initialize Faker for UK-specific 
+# Initialise Faker for UK-specific 
 fake = Faker('en_GB')
 
 

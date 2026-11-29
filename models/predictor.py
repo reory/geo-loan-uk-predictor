@@ -27,7 +27,7 @@ def calculate_loan_risks():
     df = df.fillna(0)
 
     if df is None or df.empty:
-        print("No data found to analyze!")
+        print("No data found to analyse!")
         return None
 
     # Use SciPy to calculate  Z scores for credit score

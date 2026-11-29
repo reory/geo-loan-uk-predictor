@@ -26,10 +26,10 @@ def boot_system():
         "Configuring UI",
         "Connecting to MySQL",
         "Checking Map Data",
-        "Finalizing Layout",
+        "Finalising Layout",
     ]
 
-    print("\n🚀 Initializing Geo-Loan Engine...")
+    print("\n🚀 Initialising Geo-Loan Engine...")
     for step in tqdm(steps, desc="System Booting", colour="green"):
         if "MySQL" in step:
             # test the connection silently here
@@ -43,7 +43,7 @@ def boot_system():
 
 
 def main(page: ft.Page):
-    """Initializes the Flet app and manages the global UI state."""
+    """Initialises the Flet app and manages the global UI state."""
 
     # Modern Window Configuration
     page.title = "Geo Loan UK Predictor"
@@ -115,7 +115,7 @@ def main(page: ft.Page):
 
     def launch_analysis(e):
         """
-        Initializes the data pipeline from MySQL
+        Initialises the data pipeline from MySQL
         backend to the interactive map.
         """
 
@@ -153,7 +153,7 @@ def main(page: ft.Page):
         """Overlay for entering new client details."""
 
         name_box = ft.TextField(label="Borrower Name")
-        amount_box = ft.TextField(label="Loan Amount (£)", prefix_text="£")
+        amount_box = ft.TextField(label="Loan Amount (£)", prefix="£")
         outcode_box = ft.TextField(label="UK Outcode (e.g., LS1)")
         credit_box = ft.TextField(label="Credit Score (300-850)")
         dti_box = ft.TextField(label="DTI Ratio (0.1-1.0)")
@@ -168,11 +168,11 @@ def main(page: ft.Page):
             try:
                 success = add_single_borrower(
                     name=name_box.value,
-                    amount=float(amount_box.value),  # type:ignore
+                    amount=float(amount_box.value),
                     outcode=outcode_box.value,
-                    credit_score=int(credit_box.value),  # type:ignore
-                    years_employed=int(years_box.value),  # type:ignore
-                    dti=float(dti_box.value),  # type:ignore
+                    credit_score=int(credit_box.value),
+                    years_employed=int(years_box.value),
+                    dti=float(dti_box.value),
                 )
                 if success:
                     modal.open = False

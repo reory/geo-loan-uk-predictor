@@ -4,7 +4,10 @@ __pycache__/
 *.py[cod]
 *$py.class
 venv/
+.venv/
 ENV/
+*.xml
+*.txt
 
 # Secret credentials
 .env

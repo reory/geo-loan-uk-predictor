@@ -10,23 +10,23 @@ nomi = pgeocode.Nominatim('gb')
 def generate_uk_map(df):
     """Create a HTML map showing loan risk across the UK."""
 
-    # Initialize the folium map
+    # Initialise the folium map
     uk_map = folium.Map(
         location=[54.5, -3.0], 
         zoom_start=7,
-        tiles="CartoDB positron"
+        tiles="Esri.WorldStreetMap"
     )
 
-    for index, row in df.iterrows(): #type:ignore
+    for index, row in df.iterrows():
         outcode = str(row['outcode']).upper().strip()
 
         # Look up coordinates dynamically
         data = nomi.query_postal_code(outcode)
 
-        if not pd.isna(data.latitude): #type:ignore
+        if not pd.isna(data.latitude):
             lat, lon = data.latitude, data.longitude
 
-            # Pick color based on risk grade
+            # Pick colour based on risk grade
             Color = (
                 "red" if row['risk_grade'] == 'High Risk' else 
                 "orange"if row['risk_grade'] == 'Caution' else 
@@ -39,7 +39,7 @@ def generate_uk_map(df):
 
             # Add a circle marker for each borrower
             folium.CircleMarker(
-                location=[lat_j, lon_j], #type:ignore
+                location=[lat_j, lon_j],
                 radius=8,
                 popup=(
                     f"<b>Borrower:</b> {row['borrower_name']}<br>"

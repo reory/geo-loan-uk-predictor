@@ -34,7 +34,12 @@ def get_app_layout(launch_map_fn, add_borrower_fn, status_text, delete_fn):
         ], horizontal_alignment=ft.CrossAxisAlignment.START),
         bgcolor=ft.Colors.WHITE24,
         padding=15,
-        border=ft.border.all(1, ft.Colors.BLACK12),
+        border=ft.border.Border(
+            top=ft.border.BorderSide(1, ft.Colors.BLACK12),
+            right=ft.border.BorderSide(1, ft.Colors.BLACK12),
+            bottom=ft.border.BorderSide(1, ft.Colors.BLACK12),
+            left=ft.border.BorderSide(1, ft.Colors.BLACK12),
+        ),
         border_radius=15,
         width=340,
     )
@@ -42,7 +47,7 @@ def get_app_layout(launch_map_fn, add_borrower_fn, status_text, delete_fn):
     # The Central Command (Classic Grey Theme)
     central_command = ft.Column(
         [
-            ft.Icon(name=ft.Icons.ANALYTICS, size=100, color=ft.Colors.BLACK),
+            ft.Icon(ft.Icons.ANALYTICS, size=100, color=ft.Colors.BLACK),
             ft.Text("Geo-Loan Engine", 
                     size=40, 
                     weight=ft.FontWeight.W_900, 
@@ -94,16 +99,21 @@ def get_app_layout(launch_map_fn, add_borrower_fn, status_text, delete_fn):
                 ft.Container(expand=1), # Left spacer
                 ft.Container(
                     content=central_command, 
-                    expand=2, alignment=ft.alignment.center), # Center
+                    expand=2, alignment=ft.alignment.Alignment(0, 0)),
                 ft.Container(
                     content=side_panel, 
                     expand=1, 
-                    alignment=ft.alignment.top_right,
-                    padding=ft.padding.only(top=0)
+                    alignment=ft.alignment.Alignment(0, 0),
+                    padding=ft.padding.Padding(
+                        left=0,
+                        top=0,
+                        right=0,
+                        bottom=0,
+                    )
                 ), # Right table
             ],
             # This ensures that the table does not 
-            # force the center layout upwards vertically
+            # force the centre layout upwards vertically
             vertical_alignment=ft.CrossAxisAlignment.START,
         )
     )
@@ -142,7 +152,7 @@ def build_table_rows(delete_fn):
                     ),
                     ft.DataCell(
                         ft.IconButton(
-                            icon=ft.icons.DELETE_SHARP,
+                            icon=ft.Icons.DELETE,
                             icon_color=ft.Colors.RED_900,
                             icon_size=18,
                             tooltip="Remove Applicant",

@@ -15,26 +15,10 @@ git clone https://github.com/reory/geo-loan-uk-predictor.git
 cd geo-loan-uk-predictor
 ```
 
-### Create a Virtual Environment
-
-#### Windows
-
-```bash
-python -m venv venv
-venv\Scripts\Activate.ps1
-```
-
-#### Linux / macOS
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
 ### Install Dependencies
 
 ```bash
-pip install -r requirements.txt
+uv sync
 ```
 
 ---
@@ -43,9 +27,28 @@ pip install -r requirements.txt
 
 This project requires a MySQL database.
 
-### Create the Loans Table
+### Create the Database
 
-Run the schema provided in the README to create the required table.
+The repository includes a complete schema file:
+
+```text
+database/schema.sql
+```
+
+Run this script using your preferred MySQL client.
+
+The schema creates:
+
+- `geoloan_db`
+- `uk_regions`
+- `loans`
+- Required relationships and constraints
+
+Example:
+
+```sql
+SOURCE database/schema.sql;
+```
 
 ### Configure Environment Variables
 
@@ -60,25 +63,51 @@ DB_NAME=geoloan_db
 
 ### Seed Test Data
 
-Generate synthetic borrower records:
+Populate the database with synthetic borrower data:
 
 ```bash
-python run_seeder.py
+uv run python run_seeder.py
 ```
-
-This populates the database with realistic UK borrower data for testing and analysis.
 
 ---
 
 ## 🚀 Running the Application
 
-Start the application:
+Launch the dashboard:
 
 ```bash
-python main.py
+uv run python main.py
 ```
 
-Then launch the analysis workflow from the dashboard interface.
+Then use the dashboard controls to generate analysis and interactive risk maps.
+
+---
+
+## 🧪 Testing
+
+Before submitting a pull request, ensure the project checks pass:
+
+```bash
+# Run tests
+uv run pytest
+
+# Run test coverage
+uv run pytest --cov
+
+# Lint code
+uv run ruff check .
+
+# Static type checking
+uvx ty check
+```
+
+Contributors are encouraged to add tests for:
+
+- Risk calculations
+- Database operations
+- Seeder logic
+- Mapping utilities
+- New roadmap features
 
 ---
 
@@ -139,38 +168,6 @@ Changes affecting CRUD operations should preserve compatibility with the existin
 
 ---
 
-## 🧪 Testing
-
-Before submitting a pull request, please ensure:
-
-```bash
-python -m pytest
-```
-
-runs successfully.
-
-### Coverage
-
-```bash
-python -m pytest --cov=models --cov=database --cov-report=html
-```
-
-Contributors are encouraged to add tests for:
-
-- Risk calculations
-- Database operations
-- Seeder logic
-- Mapping utilities
-- New roadmap features
-
----
-
-## 📸 UI Changes
-
-If your contribution modifies dashboards, maps, forms, or visualisations, please include screenshots in your pull request.
-
----
-
 ## 🛣️ Roadmap Areas
 
 Contributions are especially welcome in:
@@ -185,6 +182,10 @@ Contributions are especially welcome in:
 
 ---
 
-## 📜 License
+## 📸 UI Changes
 
-By contributing, you agree that your contributions will be licensed under the MIT License.
+If your contribution modifies dashboards, maps, forms, or visualisations, please include screenshots where practical.
+
+---
+
+- Happy Coding 😊

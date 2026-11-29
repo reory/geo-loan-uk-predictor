@@ -31,7 +31,7 @@ def test_zscore_math_integrity(sample_loan_data, mocker):
 
     df_result = calculate_loan_risks()
 
-    # Check that scores were normalized correctly
+    # Check that scores were normalised correctly
     assert "risk_score" in df_result.columns
     assert df_result["risk_score"].max() <= 1.0
     assert df_result["risk_score"].min() >= 0.0

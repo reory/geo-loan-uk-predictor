@@ -23,7 +23,7 @@ A high-performance Python dashboard for visualising and analysing loan risk acro
 - [Screenshots](#-screenshots)
 - [Project Structure](#-project-structure)
 - [Installation & Setup](#️-installation--setup)
-- [Database Configuration](#database-configuration)
+- [Database Configuration](#️-database-configuration)
 - [Environment Secrets](#-environment-secrets)
 - [Populate Sample Data](#-populating-data)
 - [How To Run The Application](#-how-to-run-the-application)
@@ -119,19 +119,24 @@ squish that number into a simple 0 to 1 scale (0% to 100% risk).
 ## 📂 Project Structure
 
 ```plaintext
-├── main.py                # App entry point & UI Logic
-├── run_seeder.py          # IMPORTANT: Database Populater  
-├── .env                   # Private credentials (ignored by Git)
+├── main.py                 # App entry point & UI Logic
+├── run_seeder.py           # IMPORTANT: Database Populater  
+├── .env                    # Private credentials (ignored by Git)
 ├── .gitignore             
-├── requirements.txt       # Project dependencies
+├── pyproject.toml          # Project dependencies
 ├── database/
-│   ├── connection.py      # Secure MySQL handshake
-│   └── queries.py         # SQL CRUD operations
+│   ├── connection.py       # Secure MySQL handshake
+│   └── queries.py          # SQL CRUD operations
 ├── models/
-│   └── predictor.py       # SciPy Risk Engine
+│   └── predictor.py        # SciPy Risk Engine
 └── ui/
-    ├── app_layout.py      # Flet UI Components
-    └── map_generator.py   # Folium Map Logic
+|    ├── app_layout.py      # Flet UI Components
+|    └── map_generator.py   # Folium Map Logic
+│
+└── tests/                  # Pytest suite
+    ├── conftest.py
+    ├── test_database.py
+    └── test_predictor.py
 ```
 
 ---
@@ -140,8 +145,9 @@ squish that number into a simple 0 to 1 scale (0% to 100% risk).
 
 ### Prerequisites
 
-Python 3.10+
+Python 3.12+
 MySQL Server (Running locally or hosted)
+uv
 
 ### Clone the Repository
 
@@ -152,44 +158,38 @@ cd geo-loan-uk-predictor
 
 ### Virtual Environment (Recommended)
 
-```bash
-# Windows (PowerShell)
-python -m venv venv
-venv\Scripts\Activate.ps1
-```
-
-```bash
-# Linux / macOS
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### Install Dependencies
-
 ```Bash
-pip install -r requirements.txt
+uv sync
 ```
 
 ---
 
 ## 🗄️ Database Configuration
 
-Run the following SQL command in your MySQL terminal to prepare the table:
+This project requires a MySQL database.
+
+The repository already includes a complete schema file:
+
+```text
+database/schema.sql
+```
+
+Run this script using your preferred MySQL client before launching the application.
+
+The schema will automatically create:
+
+- `geoloan_db`
+- `uk_regions`
+- `loans`
+- Required relationships and constraints
+
+Example:
 
 ```sql
-CREATE TABLE loans (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    borrower_name VARCHAR(100),
-    amount DECIMAL(15,2),           
-    outcode VARCHAR(10),
-    is_defaulted TINYINT(1),        
-    credit_score INT,
-    years_employed INT,
-    debt_to_income DECIMAL(5,2),   
-    risk_score DECIMAL(5,3) DEFAULT NULL,
-    risk_grade VARCHAR(20) DEFAULT NULL
-);
+SOURCE database/schema.sql;
 ```
+
+Once the schema has been created, configure your database credentials in the `.env` file and seed the database with sample borrower data.
 
 ### 🔐 Environment Secrets
 
@@ -211,7 +211,7 @@ populate the system with synthetic UK borrower data.
 MySQL terminal before running the seeder again.
 
 ```Bash
-python run_seeder.py
+uv run python run_seeder.py
 ```
 "After running the seeder, 
 your console will confirm 'Successfully inserted 500 records'."
@@ -224,7 +224,7 @@ Ensure your MySQL server is active.
 Run the boot sequence:
 
 ```Bash
-python main.py
+uv run python main.py
 ```
 Click "Launch Analysis" to process the data and open the interactive map.
 
@@ -234,7 +234,7 @@ Click "Launch Analysis" to process the data and open the interactive map.
 
 - **Faker:** * Purpose: A library for generating synthetic data (fake names, addresses, emails).
 
-Usage: Used in your run_seeder.py to create 600+ realistic borrower records instantly so you didn't have to type them in manually.
+Usage: Used in your run_seeder.py to create 500 realistic borrower records instantly so you didn't have to type them in manually.
 
 - **Flet:** * Purpose: A framework that brings Google's Flutter UI to Python.
 
@@ -254,7 +254,7 @@ Usage: It acts as a bridge. It pulls data from MySQL, cleans it up, and passes i
 
 - **MySQL:** * Purpose: A Relational Database Management System (RDBMS).
 
-Usage: Your Persistent Storage. It ensures that if you close the app, your 600 borrowers aren't deleted—they are saved safely in a local database.
+Usage: Your Persistent Storage. It ensures that if you close the app, your 500 borrowers aren't deleted—they are saved safely in a local database.
 
 ---
 
@@ -281,14 +281,10 @@ Usage: Your Persistent Storage. It ensures that if you close the app, your 600 b
 
 ## 🧪 Testing
 
-```Bash
-python -m pytest
-```
-
-### 📄 To view the coverage report
+- Run the testing suite:
 
 ```Bash
-python -m pytest --cov=models --cov=database --cov-report=html
+uv run pytest
 ```
 
 ---
