@@ -17,6 +17,7 @@ A high-performance Python dashboard for visualising and analysing loan risk acro
 
 ## 📑 Table of Contents
 
+- [Demo Video](#demo)
 - [Why This Project Exists](#-why-this-project-exists)
 - [Problems & Solutions](#️-problems--solutions)
 - [Key Features](#-key-features)
@@ -32,6 +33,11 @@ A high-performance Python dashboard for visualising and analysing loan risk acro
 - [Testing](#-testing)
 - [Roadmap Features](#️-roadmap-features)
 
+---
+
+## Demo
+
+▶️[Watch the demo video](https://github.com/user-attachments/assets/52289964-49f0-4b4e-bd56-167a92ab4118)
 
 ---
 
@@ -102,15 +108,6 @@ squish that number into a simple 0 to 1 scale (0% to 100% risk).
 
 - screenshot of the database details
 ![](screenshots/MySQL_db.png)
-
-</details>
-
----
-
-<details>
-  <summary>Demo Video</summary>
-
-![Video of the dashboard](demo.mp4)
 
 </details>
 
