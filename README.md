@@ -291,6 +291,7 @@ uv run pytest
 
 ## 🛣️ Roadmap Features
 
+- [ ] Serve Folium maps via localhost to restore OpenStreetMap tile support and avoid file:// restrictions.
 - [ ] Advanced filtering for borrower records by risk grade, loan amount, and UK region.
 - [ ] Interactive map controls with clustering, heatmaps, and risk-layer toggles.
 - [ ] Export borrower and risk analysis data to CSV for external reporting.
