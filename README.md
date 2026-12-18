@@ -255,7 +255,10 @@ Usage: Your Persistent Storage. It ensures that if you close the app, your 500 b
 
 ---
 
-## 🧠 Technical Challenges & Solutions 
+## 🧠 Technical Challenges & Solutions
+
+<details>
+    <summary>click here</summary>
 
 * Geospatial Data Integrity: * Challenge: Standardising messy UK Postcode data for mapping.
 
@@ -273,6 +276,8 @@ Usage: Your Persistent Storage. It ensures that if you close the app, your 500 b
 * Database Performance: * Challenge: Handling high-volume database inserts without UI lag.
 
 * Solution: Built a modular CRUD backend in MySQL and integrated it with an asynchronous Flet frontend for a smooth user experience.
+
+</details>
 
 ---
 
