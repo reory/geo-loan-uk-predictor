@@ -223,7 +223,7 @@ Run the boot sequence:
 ```Bash
 uv run python main.py
 ```
-Click "Launch Analysis" to process the data and open the interactive map.
+Click "Generate Interactive Risk Map" to process the data and open the interactive map.
 
 ---
 
