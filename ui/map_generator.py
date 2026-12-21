@@ -18,23 +18,42 @@ def generate_uk_map(df):
         tiles="Esri.WorldStreetMap"
     )
 
+    # Create three independently selectable risk layers.
+    # All categories are visible when the map first opens.
+    risk_layers = {
+        grade: folium.FeatureGroup(
+            name=grade,
+            show=True,
+        ).add_to(uk_map)
+        for grade in ("High Risk", "Caution", "Safe")
+    }
+
     for index, row in df.iterrows():
+
+        grade = str(row["risk_grade"])
+
+        # Ignore unexpected risk categories
+        if grade not in risk_layers:
+            print(f"Warning: Skipping unknown risk grade: {grade}")
+            continue
+
         outcode = str(row['outcode']).upper().strip()
 
         # Look up coordinates dynamically
         data = nomi.query_postal_code(outcode)
 
         if not pd.isna(data.latitude):
+
             lat, lon = data.latitude, data.longitude
 
             # Pick colour based on risk grade
             Color = (
-                "red" if row['risk_grade'] == 'High Risk' else 
-                "orange"if row['risk_grade'] == 'Caution' else 
+                "red" if grade == 'High Risk' else 
+                "orange" if grade == 'Caution' else 
                 "green"
             )
 
-            # Create a tiny spread so 610 people don't hide behind each other
+            # Create a tiny spread so borrowers dont overlap
             lat_j = lat + random.uniform(-0.02, 0.02)
             lon_j = lon + random.uniform(-0.02, 0.02)
 
@@ -44,7 +63,7 @@ def generate_uk_map(df):
                 radius=8,
                 popup=(
                     f"<b>Borrower:</b> {row['borrower_name']}<br>"
-                    f"<b>Risk:</b> {row['risk_grade']}<br>"
+                    f"<b>Risk:</b> {grade}<br>"
                     f"<b>Amount:</b> £{row['amount']}<br>"
                     f"<b>Outcode:</b> {outcode}"
                 ),
@@ -52,10 +71,19 @@ def generate_uk_map(df):
                 fill=True,
                 fill_color=Color,
                 fill_opacity=0.5
-        ).add_to(uk_map)
+        # IMPORTANT:
+        # Add the marker to its risk layer, not directly to the map.
+        ).add_to(risk_layers[grade])
             
         else:
             print(f"⚠️ Warning: Couldn't find coordinates for outcode: {outcode}")
+
+    # Add the control after creating the risk layers.
+    # Users can independently enable or disable each category.
+    folium.LayerControl(
+        position="topright",
+        collapsed=False,
+    ).add_to(uk_map)
 
     # Create the loan risk legend
     legend_html = """
@@ -91,6 +119,7 @@ def generate_uk_map(df):
     </div>
     """
 
+    # Add legend to the HTML document
     root = uk_map.get_root()
     
     if not isinstance(root, Figure):

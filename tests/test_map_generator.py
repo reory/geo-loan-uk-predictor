@@ -79,3 +79,101 @@ def test_legend_present_when_coordinates_are_missing(mocker, tmp_path, monkeypat
     assert "High Risk (&gt;70% to 100%)" in html
     assert "Caution (&gt;40% to 70%)" in html
     assert "Safe (0% to 40%)" in html
+
+
+def test_risk_layers_are_toggleable(mocker, tmp_path, monkeypatch):
+    """
+    Verify that all three risk categories have independent
+    layers and that the filtering control is generated.
+    """
+
+    monkeypatch.chdir(tmp_path)
+
+    df = pd.DataFrame([
+        {
+            "borrower_name": "Smith",
+            "risk_grade": "High Risk",
+            "amount": 10000,
+            "outcode": "LS1",
+        },
+        {
+            "borrower_name": "Jones",
+            "risk_grade": "Caution",
+            "amount": 8000,
+            "outcode": "LS1",
+        },
+        {
+            "borrower_name": "Taylor",
+            "risk_grade": "Safe",
+            "amount": 5000,
+            "outcode": "LS1",
+        },
+    ])
+
+    mocker.patch(
+        "ui.map_generator.nomi.query_postal_code",
+        return_value=SimpleNamespace(
+            latitude=53.8,
+            longitude=-1.5,
+        ),
+    )
+
+    generate_uk_map(df)
+
+    html = (
+        tmp_path / "loan_risk_map.html"
+    ).read_text(encoding="utf-8")
+
+    # Verify the filtering control exists
+    assert "L.control.layers(" in html
+
+    # Verify all three risk categories are available
+    for grade in ("High Risk", "Caution", "Safe"):
+        assert f'"{grade}"' in html
+
+    # Verify three independent layers were generated
+    assert html.count("L.featureGroup(") == 3
+
+    # Verify all three borrower markers were generated
+    assert html.count("L.circleMarker(") == 3
+
+    # Ensure the existing legend is preserved
+    assert "loan-risk-legend" in html
+
+
+def test_empty_map_still_has_risk_filters(
+    mocker,
+    tmp_path,
+    monkeypatch,
+):
+    """
+    Verify that filtering controls remain available
+    when the borrower DataFrame is empty.
+    """
+
+    monkeypatch.chdir(tmp_path)
+
+    df = pd.DataFrame(
+        columns=[
+            "borrower_name",
+            "risk_grade",
+            "amount",
+            "outcode",
+        ]
+    )
+
+    generate_uk_map(df)
+
+    html = (
+        tmp_path / "loan_risk_map.html"
+    ).read_text(encoding="utf-8")
+
+    # Verify filtering control exists
+    assert "L.control.layers(" in html
+
+    # Verify all categories remain available
+    for grade in ("High Risk", "Caution", "Safe"):
+        assert f'"{grade}"' in html
+
+    # Verify the legend remains present
+    assert "loan-risk-legend" in html

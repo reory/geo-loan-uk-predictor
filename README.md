@@ -110,6 +110,11 @@ squish that number into a simple 0 to 1 scale (0% to 100% risk).
 - screenshot of the database details
 ![](screenshots/MySQL_db.png)
 
+- Interactive Risk Map
+
+Filter UK borrowers by risk category (High Risk, Caution, or Safe) using interactive map controls.
+![Interactive risk filtering](screenshots/map1.png)
+
 </details>
 
 ---
