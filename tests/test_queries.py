@@ -1,4 +1,5 @@
 import pandas as pd
+
 from database.queries import get_loans_dataframe
 
 

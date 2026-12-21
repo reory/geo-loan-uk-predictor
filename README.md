@@ -1,5 +1,6 @@
 # 🗺️ Geo-Loan UK Predictor
 
+![Python Version](https://img.shields.io/badge/python-3.12-blue)
 ![Last Commit](https://img.shields.io/github/last-commit/reory/geo-loan-uk-predictor?cacheSeconds=60)
 ![Repo Size](https://img.shields.io/github/repo-size/reory/geo-loan-uk-predictor?cacheSeconds=60)
 ![License](https://img.shields.io/badge/License-MIT-green)

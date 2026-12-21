@@ -1,4 +1,6 @@
 import pandas as pd
+from mysql.connector import Error
+
 from database.connection import get_connection
 from database.queries import (
     add_single_borrower,
@@ -6,7 +8,6 @@ from database.queries import (
     get_loans_dataframe,
     seed_database,
 )
-from mysql.connector import Error
 
 
 def test_get_connection_handles_database_error(mocker):

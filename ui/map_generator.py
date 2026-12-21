@@ -3,6 +3,7 @@ import random
 import folium
 import pandas as pd
 import pgeocode
+from branca.element import Element, Figure
 
 # Use coordinates from our test UK outcodes
 nomi = pgeocode.Nominatim('gb')
@@ -55,6 +56,47 @@ def generate_uk_map(df):
             
         else:
             print(f"⚠️ Warning: Couldn't find coordinates for outcode: {outcode}")
+
+    # Create the loan risk legend
+    legend_html = """
+    <div id="loan-risk-legend" style="
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 9999;
+        background-color: white;
+        padding: 15px 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        color: #222;
+    ">
+        <strong>Loan Risk Legend</strong>
+
+        <div style="margin-top: 10px;">
+            <span style="background-color:red;">●</span>
+            High Risk (&gt;70% to 100%)
+        </div>
+
+        <div style="margin-top: 6px;">
+            <span style="background-color:orange;">●</span>
+            Caution (&gt;40% to 70%)
+        </div>
+
+        <div style="margin-top: 6px;">
+            <span style="background-color:green;">●</span>
+            Safe (0% to 40%)
+        </div>
+    </div>
+    """
+
+    root = uk_map.get_root()
+    
+    if not isinstance(root, Figure):
+        raise TypeError("Expected a Branca figure as the map root")
+        
+    root.html.add_child(Element(legend_html))
 
     # Save map as an HTML file
     uk_map.save("loan_risk_map.html")

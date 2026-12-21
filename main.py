@@ -5,13 +5,14 @@ import time
 import warnings
 
 import flet as ft
+from tqdm import tqdm
+
 from database.queries import (
     add_single_borrower,
     delete_loan_from_db,
     update_loan_risk_scores,
 )
 from models.predictor import calculate_loan_risks
-from tqdm import tqdm
 from ui.app_layout import build_table_rows, get_app_layout
 from ui.map_generator import generate_uk_map
 
@@ -70,10 +71,11 @@ def main(page: ft.Page):
             if delete_loan_from_db(loan_id):
                 # Refresh table with the popup trigger attached to new rows
                 data_table.rows = build_table_rows(open_delete_dialog)
-                page.snack_bar = ft.SnackBar(
-                    ft.Text(f"Successfully removed {borrower_name}")
+                page.show_dialog(
+                    ft.SnackBar(
+                        content=ft.Text(f"Successfully removed {borrower_name}"),
+                    )
                 )
-                page.snack_bar.open = True
                 confirm_dialog.open = False
                 status_text.value = "🚮 Record Deleted"
                 page.update()

@@ -1,4 +1,5 @@
 import flet as ft
+
 from database.queries import get_loans_dataframe
 
 
@@ -10,12 +11,16 @@ def get_app_layout(launch_map_fn, add_borrower_fn, status_text, delete_fn):
 
     # The Table Component (Sleek and Compact)
     data_table = ft.DataTable(
+        heading_text_style=ft.TextStyle(
+            size=12,
+            weight=ft.FontWeight.BOLD,
+        ),
         columns=[
-            ft.DataColumn(ft.Text("Name", size=12, weight=ft.FontWeight.BOLD)),
-            ft.DataColumn(ft.Text("Amount", size=12, weight=ft.FontWeight.BOLD)),
-            ft.DataColumn(ft.Text("Area", size=12, weight=ft.FontWeight.BOLD)),
+            ft.DataColumn(label="Name"),
+            ft.DataColumn(label="Amount"),
+            ft.DataColumn(label="Area"),
             # Icon space for the fourth column in the side table
-            ft.DataColumn(ft.Text("")), 
+            ft.DataColumn(label=""), 
         ],
         rows=data_rows,
         heading_row_height=35,
