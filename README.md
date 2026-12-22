@@ -115,6 +115,19 @@ squish that number into a simple 0 to 1 scale (0% to 100% risk).
 Filter UK borrowers by risk category (High Risk, Caution, or Safe) using interactive map controls.
 ![Interactive risk filtering](screenshots/map1.png)
 
+- Borrower Risk Details
+
+Click any map marker to view a borrower's financial risk profile.
+
+![Borrower Risk Details](screenshots/map2.png)
+
+- **Risk Grade:** Overall classification (Safe, Caution, High Risk).
+- **Risk Score:** Model-generated risk indicator (0–100).
+- **Loan Amount:** Amount borrowed in GBP (£).
+- **Credit Score:** Borrower's creditworthiness indicator.
+- **Debt-to-Income:** Debt relative to income (e.g., 0.68 = 68%).
+- **Outcode:** UK postcode area used for geographical mapping.
+
 </details>
 
 ---
@@ -299,13 +312,12 @@ uv run pytest
 
 ## 🛣️ Roadmap Features
 
-- [ ] Serve Folium maps via localhost to restore OpenStreetMap tile support and avoid file:// restrictions.
-- [ ] Advanced filtering for borrower records by risk grade, loan amount, and UK region.
-- [ ] Interactive map controls with clustering, heatmaps, and risk-layer toggles.
+- [x] Advanced filtering for borrower records by risk grade, loan amount, and UK region.
+- [x] Interactive map controls with clustering, and risk-layer toggles.
+- [x] Risk threshold proximity indicator: Show how close a borrower's model risk score is to the next risk category (Safe → Caution → High Risk).
 - [ ] Export borrower and risk analysis data to CSV for external reporting.
 - [ ] Historical risk snapshots to compare portfolio changes over time.
 - [ ] Borrower search functionality for quickly locating individual records.
-- [ ] Rewrite parts of the statistical risk engine in Rust to explore performance improvements and Python/Rust interoperability.
 
 ---
 
